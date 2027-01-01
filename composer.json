@@ -1,16 +1,28 @@
 {
-    "abandoned": true,
     "name": "loki-checkout/magento2-luma-skinny",
     "version": "0.0.1",
-    "description": "Attempt to remove as many Luma non-checkout elements as possible",
+    "description": "Skin down your Luma theme to optimize the checkout",
     "keywords": [
         "loki-checkout",
         "loki-checkout-category-theme"
     ],
     "type": "magento2-module",
     "require": {
+        "loki-checkout/magento2-core": "^2.4",
+        "loki/magento2-components": "^2.3",
         "magento/framework": "^103.0",
+        "magento/module-config": "^101.0",
+        "magento/module-store": "^101.0",
         "php": ">=8.2 <8.6"
+    },
+    "require-dev": {
+        "loki-checkout/magento2-functional-tests": "@dev",
+        "loki-checkout/magento2-luma": "^1.0",
+        "loki/magento2-functional-tests": "@dev",
+        "phpunit/phpunit": "^9.6 || ^10.5"
+    },
+    "suggest": {
+        "loki-checkout/magento2-luma": "Required to style Loki Checkout in a Luma-based theme"
     },
     "license": "OSL-3.0",
     "autoload": {
