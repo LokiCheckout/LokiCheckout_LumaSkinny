@@ -1,6 +1,6 @@
 {
     "name": "loki-checkout/magento2-luma-skinny",
-    "version": "0.0.1",
+    "version": "1.0.0",
     "description": "Skin down your Luma theme to optimize the checkout",
     "keywords": [
         "loki-checkout",
