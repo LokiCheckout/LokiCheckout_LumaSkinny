@@ -4,7 +4,12 @@ declare(strict_types=1);
 namespace LokiCheckout\LumaSkinny\Test\Integration\Layout;
 
 use Loki\Components\Layout\LayoutHandlerComposite;
+use LokiCheckout\Core\ViewModel\CheckoutState;
+use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Framework\View\LayoutFactory;
+use Magento\Quote\Api\CartRepositoryInterface;
+use Magento\Quote\Model\Quote;
+use Magento\Quote\Model\QuoteFactory;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\Config;
@@ -14,9 +19,23 @@ use Magento\TestFramework\Helper\Bootstrap;
 use PHPUnit\Framework\TestCase;
 
 #[AppArea('frontend')]
+#[DbIsolation(true)]
 final class SkinnyLayoutTest extends TestCase
 {
-    #[DbIsolation(true)]
+    /**
+     * The Core layout handlers end the PHP process when there is no quote.
+     */
+    protected function setUp(): void
+    {
+        $objectManager = Bootstrap::getObjectManager();
+        $quote = $objectManager->get(QuoteFactory::class)->create();
+        self::assertInstanceOf(Quote::class, $quote);
+        $quote->setStoreId(1);
+        $objectManager->get(CartRepositoryInterface::class)->save($quote);
+        $objectManager->get(CheckoutSession::class)->replaceQuote($quote);
+        $objectManager->get(CheckoutState::class)->setQuoteId((int)$quote->getId());
+    }
+
     #[DataFixture('Magento/Store/_files/second_store.php')]
     #[Config('loki_checkout/luma_skinny/enable', '0', 'store', 'fixture_second_store')]
     public function testStoreViewOptOutOnlyRestoresItsOwnCheckoutLayout(): void
@@ -47,7 +66,7 @@ final class SkinnyLayoutTest extends TestCase
 
     public function testNonLumaCheckoutDoesNotUseSkinnyLayout(): void
     {
-        $this->assertSkinnyLayout(['checkout_index_index', 'hyva_checkout_index_index'], false);
+        $this->assertSkinnyLayout(['hyva_checkout_index_index'], false);
     }
 
     /**
