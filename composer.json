@@ -18,6 +18,8 @@
     "require-dev": {
         "loki-checkout/magento2-functional-tests": "@dev",
         "loki/magento2-functional-tests": "@dev",
+        "magento/module-checkout": "^100.4",
+        "magento/module-quote": "^101.2",
         "phpunit/phpunit": "^9.6 || ^10.5"
     },
     "suggest": {

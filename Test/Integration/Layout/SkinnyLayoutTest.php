@@ -28,12 +28,21 @@ final class SkinnyLayoutTest extends TestCase
     protected function setUp(): void
     {
         $objectManager = Bootstrap::getObjectManager();
-        $quote = $objectManager->get(QuoteFactory::class)->create();
+        $quoteFactory = $objectManager->get(QuoteFactory::class);
+        self::assertInstanceOf(QuoteFactory::class, $quoteFactory);
+        $cartRepository = $objectManager->get(CartRepositoryInterface::class);
+        self::assertInstanceOf(CartRepositoryInterface::class, $cartRepository);
+        $checkoutSession = $objectManager->get(CheckoutSession::class);
+        self::assertInstanceOf(CheckoutSession::class, $checkoutSession);
+        $checkoutState = $objectManager->get(CheckoutState::class);
+        self::assertInstanceOf(CheckoutState::class, $checkoutState);
+
+        $quote = $quoteFactory->create();
         self::assertInstanceOf(Quote::class, $quote);
         $quote->setStoreId(1);
-        $objectManager->get(CartRepositoryInterface::class)->save($quote);
-        $objectManager->get(CheckoutSession::class)->replaceQuote($quote);
-        $objectManager->get(CheckoutState::class)->setQuoteId((int)$quote->getId());
+        $cartRepository->save($quote);
+        $checkoutSession->replaceQuote($quote);
+        $checkoutState->setQuoteId((int)$quote->getId());
     }
 
     #[DataFixture('Magento/Store/_files/second_store.php')]
