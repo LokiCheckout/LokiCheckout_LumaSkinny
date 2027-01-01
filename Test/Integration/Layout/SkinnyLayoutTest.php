@@ -42,7 +42,9 @@ final class SkinnyLayoutTest extends TestCase
         $quote->setStoreId(1);
         $cartRepository->save($quote);
         $checkoutSession->replaceQuote($quote);
-        $checkoutState->setQuoteId((int)$quote->getId());
+        $quoteId = $quote->getId();
+        self::assertIsNumeric($quoteId);
+        $checkoutState->setQuoteId((int)$quoteId);
     }
 
     #[DataFixture('Magento/Store/_files/second_store.php')]
