@@ -4,6 +4,7 @@
 
 .page-header .panel.wrapper {
     background: transparent;
+    color: inherit;
     border: 0;
 }
 
