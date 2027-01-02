@@ -16,6 +16,7 @@
         "php": ">=8.2 <8.6"
     },
     "require-dev": {
+        "giorgiosironi/eris": "^0.14.1 || ^1.0",
         "loki-checkout/magento2-functional-tests": "@dev",
         "loki/magento2-functional-tests": "@dev",
         "magento/module-checkout": "^100.4",
